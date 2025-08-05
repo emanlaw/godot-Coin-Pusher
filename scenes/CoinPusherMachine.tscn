@@ -1,0 +1,49 @@
+[gd_scene load_steps=5 format=3 uid="uid://dkj7o5n8g2y4m"]
+
+[ext_resource type="Script" path="res://scripts/CoinPusherMachine.gd" id="1_k8m9p"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1a2b3"]
+size = Vector3(6, 0.2, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1a2b3"]
+size = Vector3(6, 0.2, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2c3d4"]
+size = Vector3(5, 0.5, 0.3)
+
+[node name="CoinPusherMachine" type="StaticBody3D"]
+script = ExtResource("1_k8m9p")
+
+[node name="Platform" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1a2b3")
+
+[node name="PlatformCollision" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_1a2b3")
+
+[node name="BackWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -2)
+
+[node name="BackWallMesh" type="MeshInstance3D" parent="BackWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_2c3d4")
+
+[node name="BackWallCollision" type="CollisionShape3D" parent="BackWall"]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 0.3, 0, 0, 0)
+
+[node name="LeftWall" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3, 1, 0)
+
+[node name="LeftWallMesh" type="MeshInstance3D" parent="LeftWall"]
+mesh = SubResource("BoxMesh_2c3d4")
+
+[node name="LeftWallCollision" type="CollisionShape3D" parent="LeftWall"]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 0.3, 0, 0, 0)
+
+[node name="RightWall" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 1, 0)
+
+[node name="RightWallMesh" type="MeshInstance3D" parent="RightWall"]
+mesh = SubResource("BoxMesh_2c3d4")
+
+[node name="RightWallCollision" type="CollisionShape3D" parent="RightWall"]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 0.3, 0, 0, 0)

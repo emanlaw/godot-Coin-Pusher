@@ -1,0 +1,74 @@
+[gd_scene load_steps=4 format=3 uid="uid://bb7jv4t4vjexj"]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_m4h7v"]
+[ext_resource type="PackedScene" uid="uid://dkj7o5n8g2y4m" path="res://scenes/CoinPusherMachine.tscn" id="2_k8m9p"]
+
+[sub_resource type="Environment" id="Environment_1hqg0"]
+background_mode = 1
+background_color = Color(0.2, 0.3, 0.5, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.3
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_m4h7v")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 5, 8)
+fov = 60.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 3, 0)
+light_energy = 1.0
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1hqg0")
+
+[node name="CoinPusherMachine" parent="." instance=ExtResource("2_k8m9p")]
+
+[node name="Pusher" type="RigidBody3D" parent="CoinPusherMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1)
+gravity_scale = 0.0
+freeze = true
+
+[node name="PusherMesh" type="MeshInstance3D" parent="CoinPusherMachine/Pusher"]
+transform = Transform3D(4, 0, 0, 0, 0.5, 0, 0, 0, 0.2, 0, 0, 0)
+
+[node name="PusherCollision" type="CollisionShape3D" parent="CoinPusherMachine/Pusher"]
+transform = Transform3D(4, 0, 0, 0, 0.5, 0, 0, 0, 0.2, 0, 0, 0)
+
+[node name="CoinSpawner" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 1.5)
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -80.0
+offset_right = 200.0
+offset_bottom = -20.0
+text = "Score: 0"
+
+[node name="CoinButton" type="Button" parent="UI"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -80.0
+offset_right = -20.0
+offset_bottom = -20.0
+text = "Drop Coin"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
