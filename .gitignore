@@ -1,3 +1,71 @@
 # Godot 4+ specific ignores
 .godot/
+.import/
 /android/
+
+# Godot-specific
+*.tmp
+*.translation
+*.import
+*.remap
+
+# Mono-specific (C# projects)
+.mono/
+data_*/
+mono_crash.*.json
+
+# System/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Build results
+/builds/
+/dist/
+/export/
+*.log
+*.pck
+*.exe
+*.apk
+*.ipa
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# User-specific files
+user://
+*.log
+
+# Firebase and secrets (for later Firebase integration)
+google-services.json
+GoogleService-Info.plist
+firebase-config.js
+.env
+.env.local
+
+# Game save data (don't commit user saves)
+user://game_save.dat
+user://achievements.dat
+*.save
+
+# Asset source files (optional - you might want to track these)
+# *.blend
+# *.psd
+# *.xcf
+
+# Development tools
+/tools/
+/scripts/*.tmp
